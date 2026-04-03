@@ -1,0 +1,284 @@
+@import 'vars';
+@import 'extends';
+
+.main-img {
+    width: 100%;
+    height: 500px;
+    margin-top: 60px;
+    background: $img-holder-bg;
+}  
+
+.article {
+    color: #bbb;
+    @extend %container;
+
+    .intro {
+        background: #fff;
+        padding: 40px 70px;
+        position: relative;
+        top: -100px;
+
+        h1 {
+            font-size: 36px;
+            color: #000;
+        }
+
+        .meta {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        .avtor {
+            display: flex;
+            align-items: center;
+            color: #000;
+
+            .img-avtor {
+                width: 32px;
+                height: 32px;
+                border-radius: 50%;
+                background: $img-holder-bg;
+                margin-right: 10px;
+            }
+            b {
+                font-weight: 600;
+                margin-left: 3px;
+            }
+        } 
+
+        .time {
+            display: flex;
+            align-items: center;
+            color: $textColor;
+
+            i {
+                font-size: 23px;
+                margin-right: 5px;
+                position: relative;
+                top: 5px;
+            }
+                }
+    }
+
+    .share {
+        margin-top: 30px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: #000;
+
+        > div:first-of-type {
+            margin-right: 7px;
+        }
+
+        .social {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+
+            i {
+                width: 30px;
+                height: 30px;
+                border-radius: 50%;
+                background: $img-holder-bg;
+                text-align: center;
+                line-height: 30px;
+                color: #000;
+                cursor: pointer;
+                transition: color 600ms ease, background-color 600ms ease;
+
+                &:hover {
+                    color: $mainColor;
+                    background: #eee;
+                }
+            }
+        }
+    }
+}
+
+.posts-nav {
+    @extend %container;
+    @extend %flexDisplay;
+    gap: 30px;
+    margin-top: -40px;
+    margin-bottom: 60px;
+
+    > div {
+        width: calc(50% - 15px);
+        padding: 24px 0;
+        border-top: 1px solid #eee;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        color: #000;
+    }
+
+    .prev-post {
+        justify-content: flex-start;
+    }
+
+    .next-post {
+        justify-content: flex-end;
+        text-align: right;
+    }
+
+    .post-label {
+        color: $textColor;
+        font-size: 14px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+    }
+
+    a {
+        display: inline-block;
+        margin-top: 6px;
+        color: #000;
+        font-size: 22px;
+        font-weight: 600;
+
+        &:hover {
+            color: $mainColor;
+        }
+    }
+
+    i {
+        color: $mainColor;
+        font-size: 20px;
+    }
+}
+
+.comments {
+    margin-top: 80px;
+
+    h3 {
+        font-size: 24px;
+        margin-bottom: 30px;
+        color: #000;
+
+        span {
+            color: $mainColor;
+            margin-right: 8px;
+        }
+    }
+
+    .comment {
+        display: flex;
+        align-items: flex-start;
+        gap: 20px;
+    }
+
+    .avatar {
+        width: 70px;
+        height: 70px;
+        border-radius: 50%;
+        background: $img-holder-bg;
+        flex-shrink: 0;
+    }
+
+    .comment-body {
+        flex: 1;
+    }
+
+    .comment-meta {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 12px;
+        flex-wrap: wrap;
+    }
+
+    .name {
+        color: #000;
+        font-size: 18px;
+        font-weight: 600;
+    }
+
+    .time {
+        color: $textColor;
+        font-size: 14px;
+    }
+
+    .reply {
+        color: $mainColor;
+        font-size: 14px;
+        font-weight: 600;
+        text-transform: uppercase;
+        cursor: pointer;
+    }
+
+    p {
+        color: $textColor;
+        line-height: 1.7;
+    }
+    h3{
+    @extend %heading-with-line;
+    
+}
+}
+
+.comment-form {
+    @extend %container;
+    margin-top: 50px;
+    margin-bottom: 80px;
+
+    h3 {
+        @extend %heading-with-line;
+        font-size: 24px;
+        margin-bottom: 30px;
+        color: #000;
+    }
+
+    form {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    input,
+    textarea {
+        width: 100%;
+        border: 1px solid #e6e6e6;
+        background: #fff;
+        padding: 16px 18px;
+        font: inherit;
+        color: #000;
+        box-sizing: border-box;
+
+        &::placeholder {
+            color: $textColor;
+        }
+
+        &:focus {
+            border-color: $mainColor;
+        }
+    }
+
+    textarea {
+        grid-column: 1 / -1;
+        min-height: 180px;
+        resize: vertical;
+        resize: none;
+    }
+
+    button {
+        grid-column: 1 / -1;
+        width: 190px;
+        height: 52px;
+        border: 0;
+        border-radius: 3px;
+        background: #eee;
+        color: #000;
+        text-transform: uppercase;
+        font-size: 16px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: background-color 600ms ease, color 600ms ease;
+
+        &:hover {
+            background: #bbb;
+        }
+    }
+}
